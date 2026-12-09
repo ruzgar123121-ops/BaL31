@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahçelievler Anadolu Lisesi • Gute Idee! A1.1 Almanca Portalı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .nav-active {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fbbf24;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    }
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 0.8s infinite;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+
+    /* Mobil uyumluluk iyileştirmeleri */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
+    button, input, select { font: inherit; }
+    button { touch-action: manipulation; }
+    input, select { max-width: 100%; min-width: 0; }
+    img, svg, video, canvas { max-width: 100%; }
+
+    @media (max-width: 640px) {
+      body { min-width: 320px; }
+      header > div.max-w-7xl:first-of-type {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      header > div.max-w-7xl:first-of-type > div:last-child {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      header > div.max-w-7xl:first-of-type > div:last-child > div {
+        min-width: 0;
+        justify-content: center;
+        padding: 7px 8px;
+      }
+      #hdr-user-label { max-width: 100%; }
+      header nav { padding: 8px 10px; }
+      header nav > div {
+        min-width: 0 !important;
+        width: max-content;
+        gap: 7px;
+        padding-bottom: 2px;
+      }
+      header nav button {
+        min-height: 42px;
+        padding: 9px 12px;
+        white-space: nowrap;
+        font-size: 11px;
+      }
+      main { padding: 16px 12px !important; }
+      main > section { min-width: 0; }
+      #view-dashboard > div:first-child { padding: 20px 16px; }
+      #view-dashboard .min-w-\[290px\] {
+        min-width: 0 !important;
+        width: 100%;
+      }
+      #quiz-hud {
+        padding: 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #quiz-hud > div { min-width: 0; }
+      #quiz-hud > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #quiz-active-card { padding: 18px 14px; }
+      #q-main-text { overflow-wrap: anywhere; }
+      #q-options-container button { min-height: 48px; }
+      #lb-filter-school, #lb-filter-class {
+        flex: 1 1 100%;
+        justify-content: center;
+        min-height: 42px;
+      }
+      #view-leaderboard .flex.gap-2.bg-slate-100 {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      #view-leaderboard .overflow-x-auto {
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+      }
+      #view-leaderboard table { min-width: 620px; }
+      #view-dictionary .flex.flex-wrap.gap-2 > select {
+        flex: 1 1 140px;
+        min-height: 42px;
+      }
+      #teacher-word-panel form { grid-template-columns: minmax(0, 1fr); }
+      #teacher-word-panel form > * { grid-column: auto !important; width: 100%; }
+      #view-verbs > div { grid-template-columns: minmax(0, 1fr); }
+      #view-verbs .max-h-\[560px\] {
+        max-height: 260px;
+        overflow-y: auto;
+      }
+      #v-detail-title { font-size: 1.65rem; overflow-wrap: anywhere; }
+      #auth-screen { padding: 10px; align-items: flex-start; }
+      #auth-screen > div { margin: auto 0; border-radius: 20px; }
+      #auth-screen .p-6.sm\:p-7 { padding: 18px 15px; }
+      #auth-screen .grid.grid-cols-2.gap-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #auth-screen .bg-slate-900.text-white.px-6.py-5 {
+        padding: 14px;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      #auth-screen .bg-slate-900.text-white.px-6.py-5 > span:last-child {
+        white-space: nowrap;
+        font-size: 10px;
+      }
+      #toast-area {
+        top: 8px;
+        right: 8px;
+        left: 8px;
+      }
+      #toast-area > div { max-width: 100%; }
+      footer { padding: 14px 12px; line-height: 1.6; }
+    }
+
+    @media (max-width: 380px) {
+      #auth-screen h1 { font-size: 1rem; }
+      #auth-screen .w-12.h-12 { width: 40px; height: 40px; flex: 0 0 40px; }
+      #quiz-timer-box { padding: 6px 9px; font-size: 14px; }
+      #quiz-hud > div:last-child { font-size: 11px; }
+      #view-dashboard h2 { font-size: 1.35rem; }
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Bildirim Toast Alanı -->
+  <div id="toast-area" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. GİRİŞ & HESAP OLUŞTURMA EKRANI (Bahçelievler Anadolu Lisesi)      -->
+  <!-- ===================================================================== -->
+  <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-auto animate-in">
+      <!-- Alman Bayrağı Şeridi -->
+      <div class="h-2 w-full flex">
+        <div class="w-1/3 bg-slate-950"></div>
+        <div class="w-1/3 bg-rose-600"></div>
+        <div class="w-1/3 bg-amber-400"></div>
+      </div>
+
+      <!-- Kurumsal Başlık -->
+      <div class="bg-slate-900 text-white px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 flex flex-col items-center justify-center font-black leading-none shadow-lg">
+            <span class="text-xs">BAL</span>
+            <span class="text-base mt-0.5">DE</span>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+              <i class="fa-solid fa-school"></i> Bahçelievler Anadolu Lisesi
+            </span>
+            <h1 class="text-lg sm:text-xl font-black text-white">Gute Idee! A1.1 Almanca</h1>
+          </div>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+          Start – L6
+        </span>
+      </div>
+
+      <!-- Sekmeler: Giriş Yap vs Yeni Hesap Oluştur -->
+      <div class="p-6 sm:p-7">
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl mb-6">
+          <button id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-right-to-bracket mr-1.5 text-amber-500"></i> Giriş Yap
+          </button>
+          <button id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-800 transition cursor-pointer">
+            <i class="fa-solid fa-user-plus mr-1.5 text-emerald-600"></i> Yeni Hesap Oluştur
+          </button>
+        </div>
+
+        <!-- FORM A: GİRİŞ YAP -->
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Kullanıcı Adı</label>
+            <div class="relative">
+              <i class="fa-solid fa-at absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+              <input id="login-username" type="text" required placeholder="Örn: zeynep.kaya"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Şifre / PIN</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+              <input id="login-password" type="password" required placeholder="••••"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-sm shadow-lg transition cursor-pointer">
+            Hesabıma Giriş Yap <i class="fa-solid fa-arrow-right ml-1.5"></i>
+          </button>
+
+          <div id="saved-accounts-box" class="hidden pt-2">
+            <p class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">Bu Cihazdaki Kayıtlı Hesaplar:</p>
+            <div id="saved-accounts-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </form>
+
+        <!-- FORM B: YENİ HESAP OLUŞTUR -->
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">Okul:</span>
+            <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i class="fa-solid fa-building-columns text-rose-600"></i> Bahçelievler Anadolu Lisesi
+            </span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Hesap Türü</label>
+            <select id="reg-role" onchange="toggleRegisterRole()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+              <option value="student">Öğrenci</option>
+              <option value="teacher">Öğretmen</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Ad</label>
+              <input id="reg-firstname" type="text" required placeholder="Örn: Emir"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Soyad</label>
+              <input id="reg-lastname" type="text" required placeholder="Örn: Yılmaz"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div id="reg-class-wrap">
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Sınıf / Şube</label>
+              <select id="reg-class" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="Hazırlık A">Hazırlık A</option>
+                <option value="Hazırlık B">Hazırlık B</option>
+                <option value="Hazırlık C">Hazırlık C</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Kullanıcı Adı</label>
+              <input id="reg-username" type="text" required placeholder="emir.yilmaz"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Şifre / PIN (En az 4 karakter)</label>
+            <input id="reg-password" type="password" minlength="4" required placeholder="Örn: 1234"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg transition cursor-pointer">
+            <i class="fa-solid fa-check-circle mr-1.5"></i> Kaydı Tamamla ve Başla
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. ÜST BİLGİ ÇUBUĞU (HEADER & CANLI OKUL/SINIF DERECE GÖSTERGESİ)       -->
+  <!-- ===================================================================== -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg">
+    <div class="h-1.5 w-full flex">
+      <div class="w-1/3 bg-slate-950"></div>
+      <div class="w-1/3 bg-rose-600"></div>
+      <div class="w-1/3 bg-amber-400"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Sol: Okul & Kitap Bilgisi -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-950 flex flex-col items-center justify-center font-black leading-none shadow">
+          <span class="text-[10px]">BAL</span>
+          <span class="text-sm">DE</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm font-extrabold text-white">Bahçelievler Anadolu Lisesi</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+              Gute Idee! A1.1
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">Almanca Zümresi İnteraktif Çalışma & Sınav Sistemi</p>
+        </div>
+      </div>
+
+      <!-- Sağ: Canlı Okul Sırası, Sınıf Sırası, Puan ve Profil -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Okul Sırası Rozeti -->
+        <div class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700" title="Bahçelievler Anadolu Lisesi Genel Sıralaması">
+          <i class="fa-solid fa-school text-amber-400 text-xs"></i>
+          <span class="text-[11px] text-slate-300 hidden md:inline">Okulda:</span>
+          <span id="hdr-school-rank" class="text-xs font-extrabold text-white">- / -</span>
+        </div>
+
+        <!-- Sınıf Sırası Rozeti -->
+        <div class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700" title="Şube İçi Sıralama">
+          <i class="fa-solid fa-users text-emerald-400 text-xs"></i>
+          <span id="hdr-class-rank" class="text-xs font-extrabold text-emerald-300">-</span>
+        </div>
+
+        <!-- Puan & Seri -->
+        <div class="flex items-center gap-2 bg-amber-400/15 px-3 py-1.5 rounded-xl border border-amber-400/30">
+          <span class="text-xs font-black text-amber-300"><i class="fa-solid fa-star text-amber-400 mr-1"></i><span id="hdr-points">0</span>p</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-xs font-extrabold text-orange-300"><i class="fa-solid fa-fire text-orange-400 mr-1"></i><span id="hdr-streak">0</span></span>
+        </div>
+
+        <!-- Kullanıcı & Çıkış -->
+        <div class="flex items-center gap-1.5 bg-slate-800 pl-2.5 pr-1.5 py-1 rounded-xl border border-slate-700">
+          <span id="hdr-user-label" class="text-xs font-bold text-white max-w-[110px] truncate">Öğrenci</span>
+          <button onclick="logoutUser()" title="Çıkış Yap / Hesap Değiştir" class="p-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs transition cursor-pointer">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasyon Sekmeleri -->
+    <nav class="bg-white text-slate-700 border-b border-slate-200 px-4 sm:px-6 py-2 overflow-x-auto">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
+        <button onclick="switchMainTab('dashboard')" id="tab-btn-dashboard" class="main-nav-btn nav-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-house"></i> Ana Panel & Günlük Ödevler
+        </button>
+        <button onclick="switchMainTab('quiz')" id="tab-btn-quiz" class="main-nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-stopwatch text-rose-600"></i> 2 Dk Süreli Sınav (6 Soru Tipi)
+        </button>
+        <button onclick="switchMainTab('leaderboard')" id="tab-btn-leaderboard" class="main-nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-trophy text-amber-500"></i> Okul & Sınıf Sıralaması
+        </button>
+        <button onclick="switchMainTab('dictionary')" id="tab-btn-dictionary" class="main-nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-book-open text-emerald-600"></i> Tam Kitap Sözlüğü (Start–L6)
+        </button>
+        <button onclick="switchMainTab('verbs')" id="tab-btn-verbs" class="main-nav-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-table text-blue-600"></i> Fiil Çekim Tabloları
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ANA İÇERİK ALANI                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== SEKME 1: ANA PANEL & GÜNLÜK ÖDEVLER ==================== -->
+    <section id="view-dashboard" class="space-y-6 animate-in">
+      <!-- Karşılama ve Derece Kartı -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/30 text-amber-300 text-xs font-bold mb-3">
+              <i class="fa-solid fa-school"></i> Bahçelievler Anadolu Lisesi • <span id="dash-class-badge">9-A</span> Sınıfı
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black mb-2">Hallo, <span id="dash-fullname" class="text-amber-400">Öğrenci</span>! 👋</h2>
+            <p class="text-slate-300 text-sm max-w-xl">
+              <strong>Gute Idee! A1.1</strong> kitabının tüm ünitelerinden 2 dakikalık süreli sınavlara katıl, günlük ödevlerini tamamla ve okul sıralamasında yüksel!
+            </p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button onclick="switchMainTab('quiz')" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer">
+                <i class="fa-solid fa-play mr-1.5"></i> 2 Dakikalık Sınavı Başlat
+              </button>
+              <button onclick="switchMainTab('leaderboard')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                <i class="fa-solid fa-ranking-star mr-1.5 text-amber-400"></i> Sıralamayı Gör
+              </button>
+            </div>
+          </div>
+
+          <!-- 4'lü Canlı İstatistik Kutusu -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 min-w-[290px]">
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300 font-semibold">Okul Sıralaman</div>
+              <div id="dash-school-rank-big" class="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">- / -</div>
+              <div class="text-[10px] text-slate-400">Bahçelievler A.L.</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300 font-semibold">Sınıf Sıralaman</div>
+              <div id="dash-class-rank-big" class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">- / -</div>
+              <div id="dash-class-subtext" class="text-[10px] text-slate-400">Şube İçi</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300 font-semibold">Toplam Puan</div>
+              <div id="dash-points-big" class="text-xl sm:text-2xl font-black text-white mt-0.5">0</div>
+              <div class="text-[10px] text-slate-400">Aktif Sezon</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/10">
+              <div class="text-[11px] text-slate-300 font-semibold">Günlük Ödev</div>
+              <div id="dash-hw-big" class="text-xl sm:text-2xl font-black text-rose-400 mt-0.5">0 / 4</div>
+              <div class="text-[10px] text-slate-400">Tamamlanan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alt Grid: Günlük Ödevler + Mini Okul/Sınıf Özeti -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-rose-600"></i> Bahçelievler A.L. Günlük Almanca Ödevleri
+            </h3>
+            <span id="dash-date-badge" class="text-xs font-bold text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200"></span>
+          </div>
+          <div id="daily-homework-list" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-extrabold text-base text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-medal text-amber-500"></i> Okul İlk 5 Lideri
+              </h3>
+              <button onclick="switchMainTab('leaderboard')" class="text-xs font-bold text-blue-600 hover:underline cursor-pointer">Tümünü Gör →</button>
+            </div>
+            <div id="dash-top5-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEKME 2: 2 DAKİKALIK SÜRELİ SINAV (6 SORU TİPİ) ==================== -->
+    <section id="view-quiz" class="hidden space-y-6 animate-in">
+      <div class="max-w-3xl mx-auto">
+
+        <!-- Sınav Kontrol & Ayar Çubuğu -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm mb-5">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-5">
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Ünite Seçimi</label>
+              <select id="quiz-unit-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold bg-slate-50">
+                <option value="ALL">Tüm Kitap (Start – Lektion 6)</option>
+                <option value="Start">Start (Uluslararası Kelimeler)</option>
+                <option value="Lektion 1">Lektion 1 (Tanışma & Ülkeler)</option>
+                <option value="Lektion 2">Lektion 2 (Sınıf Eşyaları & Meslekler)</option>
+                <option value="Lektion 3">Lektion 3 (Günler & Boş Zaman)</option>
+                <option value="Lektion 4">Lektion 4 (Aile & Meslekler)</option>
+                <option value="Lektion 5">Lektion 5 (Yiyecek & İçecekler)</option>
+                <option value="Lektion 6">Lektion 6 (Okul Dersleri & Doğa)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-5">
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Soru Çeşidi</label>
+              <select id="quiz-type-select" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold bg-slate-50">
+                <option value="MIXED">Karışık Sınav (6 Soru Çeşidi)</option>
+                <option value="ARTICLE">1. Şıklı Artikel (der / die / das)</option>
+                <option value="DE_TO_TR">2. Kelime Anlamı (DE → TR)</option>
+                <option value="TR_TO_DE">3. Ters Çeviri (TR → DE + Artikel)</option>
+                <option value="PLURAL">4. Çoğul Hali (Pluralformen)</option>
+                <option value="VERB">5. Fiil Çekimi (Präsens)</option>
+                <option value="CLOZE">6. Cümle Tamamlama (Boşluk Doldurma)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 flex items-end">
+              <button onclick="startNewQuizSession()" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-xs transition cursor-pointer shadow">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Başlat
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canlı Zamanlayıcı & Oturum Skoru Şeridi -->
+        <div id="quiz-hud" class="bg-slate-900 text-white rounded-2xl px-5 py-3.5 mb-5 flex items-center justify-between shadow-md">
+          <div class="flex items-center gap-3">
+            <div id="quiz-timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 font-black text-base sm:text-lg text-amber-400">
+              <i class="fa-solid fa-clock"></i>
+              <span id="quiz-timer-text">02:00</span>
+            </div>
+            <div class="text-xs text-slate-300 hidden sm:block">
+              Süre bitmeden en yüksek puanı topla!
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs sm:text-sm font-extrabold">
+            <span class="text-emerald-400"><i class="fa-solid fa-check mr-1"></i><span id="session-correct">0</span></span>
+            <span class="text-rose-400"><i class="fa-solid fa-xmark mr-1"></i><span id="session-wrong">0</span></span>
+            <span class="bg-amber-400 text-slate-950 px-3 py-1 rounded-lg">+<span id="session-points">0</span>p</span>
+          </div>
+        </div>
+
+        <!-- Aktif Soru Kartı -->
+        <div id="quiz-active-card" class="bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-lg relative">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <span id="q-type-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              Artikel Sorusu
+            </span>
+            <span id="q-unit-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+              Lektion 1
+            </span>
+          </div>
+
+          <p id="q-prompt-label" class="text-xs sm:text-sm font-bold text-slate-500 text-center mb-2">
+            Bu kelimenin doğru artikeli hangisidir?
+          </p>
+
+          <div class="text-center my-5">
+            <h2 id="q-main-text" class="text-2xl sm:text-4xl font-black text-slate-900 leading-snug">
+              ___ Computer
+            </h2>
+            <p id="q-sub-hint" class="text-xs sm:text-sm font-medium text-slate-500 mt-2">
+              İpucu: Bilgisayar
+            </p>
+          </div>
+
+          <!-- Seçenekler Alanı -->
+          <div id="q-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6"></div>
+
+          <!-- Anlık Açıklama ve İleri Butonu -->
+          <div id="q-feedback-box" class="hidden mt-6 p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in">
+            <div>
+              <div id="q-fb-title" class="font-extrabold text-sm"></div>
+              <div id="q-fb-desc" class="text-xs mt-1"></div>
+            </div>
+            <button onclick="renderNextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+              Sonraki Soru <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Süre Doldu: Oturum Sonuç Karnesi -->
+        <div id="quiz-summary-card" class="hidden bg-white rounded-3xl p-8 border border-slate-200 shadow-xl text-center animate-in">
+          <div class="w-16 h-16 rounded-3xl bg-amber-400 text-slate-950 flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">
+            <i class="fa-solid fa-flag-checkered"></i>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Süre Doldu! (02:00)</h2>
+          <p class="text-sm text-slate-500 mt-1">Bahçelievler Anadolu Lisesi sınav oturumu tamamlandı ve puanların sıralamaya işlendi.</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-700">Doğru</div>
+              <div id="sum-correct" class="text-2xl font-black text-emerald-900 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="text-xs font-bold text-rose-700">Yanlış</div>
+              <div id="sum-wrong" class="text-2xl font-black text-rose-900 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+              <div class="text-xs font-bold text-blue-700">Başarı</div>
+              <div id="sum-accuracy" class="text-2xl font-black text-blue-900 mt-1">%0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-xs font-bold text-amber-700">Kazanılan Puan</div>
+              <div id="sum-points" class="text-2xl font-black text-amber-900 mt-1">+0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="startNewQuizSession()" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-sm shadow-lg cursor-pointer">
+              <i class="fa-solid fa-rotate-right mr-1.5"></i> Yeni 2 Dakikalık Sınav Başlat
+            </button>
+            <button onclick="switchMainTab('leaderboard')" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer">
+              Okul & Sınıf Sıralamamı Gör
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEKME 3: OKUL & SINIF SIRALAMASI ==================== -->
+    <section id="view-leaderboard" class="hidden space-y-6 animate-in">
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-extrabold text-rose-600 uppercase tracking-wider">Bahçelievler Anadolu Lisesi</span>
+            <h2 class="text-2xl font-black text-slate-900">Canlı Başarı Sıralaması</h2>
+          </div>
+
+          <!-- Filtre Butonları: Tüm Okul vs Sadece Sınıfım -->
+          <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl">
+            <button id="lb-filter-school" onclick="setLeaderboardScope('SCHOOL')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-amber-400 shadow transition cursor-pointer">
+              <i class="fa-solid fa-school mr-1.5"></i> Tüm Okul Sıralaması
+            </button>
+            <button id="lb-filter-class" onclick="setLeaderboardScope('CLASS')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i class="fa-solid fa-users mr-1.5"></i> Sadece Sınıfım (<span id="lb-my-class-name">9-A</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Öğrencinin Kendi Özet Şeridi -->
+        <div id="lb-my-summary-banner" class="my-4 p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-3"></div>
+
+        <!-- Sıralama Tablosu -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-extrabold uppercase text-slate-400 border-b border-slate-200">
+                <th class="py-3 px-3">Sıra</th>
+                <th class="py-3 px-3">Öğrenci Adı Soyadı</th>
+                <th class="py-3 px-3">Şube</th>
+                <th class="py-3 px-3">Ödevler</th>
+                <th class="py-3 px-3">Seri</th>
+                <th class="py-3 px-3 text-right">Toplam Puan</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEKME 4: TAM KİTAP SÖZLÜĞÜ ==================== -->
+    <section id="view-dictionary" class="hidden space-y-5 animate-in">
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-900">Gute Idee! A1.1 Tam Kitap Sözlüğü</h2>
+            <p class="text-xs text-slate-500">Start'tan Lektion 6'ya kadar tüm kelimeler, artikeller, çoğul halleri ve örnek cümleler (<span id="dict-count-label">0</span> kelime)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="dict-unit-filter" onchange="renderDictionaryCards()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50">
+              <option value="ALL">Tüm Üniteler (Start – L6)</option>
+              <option value="Start">Start</option>
+              <option value="Lektion 1">Lektion 1</option>
+              <option value="Lektion 2">Lektion 2</option>
+              <option value="Lektion 3">Lektion 3</option>
+              <option value="Lektion 4">Lektion 4</option>
+              <option value="Lektion 5">Lektion 5</option>
+              <option value="Lektion 6">Lektion 6</option>
+            </select>
+            <select id="dict-art-filter" onchange="renderDictionaryCards()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50">
+              <option value="ALL">Tüm Artikeller</option>
+              <option value="der">der (Maskulin)</option>
+              <option value="die">die (Feminin)</option>
+              <option value="das">das (Neutrum)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+          <input id="dict-search-input" oninput="renderDictionaryCards()" type="text" placeholder="Almanca kelime, çoğul hali veya Türkçe anlam ara..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+      </div>
+
+      <div id="teacher-word-panel" class="hidden bg-amber-50 border border-amber-200 rounded-3xl p-5 shadow-sm">
+        <div class="flex items-center gap-2 mb-3">
+          <i class="fa-solid fa-chalkboard-user text-amber-700"></i>
+          <h3 class="font-black text-slate-900">Öğretmen: Sözlüğe Kelime Ekle</h3>
+        </div>
+        <form onsubmit="addTeacherWord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input id="new-word" required placeholder="Almanca kelime" class="px-3 py-2.5 rounded-xl border border-amber-200 text-sm">
+          <select id="new-article" required class="px-3 py-2.5 rounded-xl border border-amber-200 text-sm bg-white"><option value="der">der</option><option value="die">die</option><option value="das">das</option><option value="-">Artikelsiz</option></select>
+          <input id="new-plural" placeholder="Çoğul (örn. die Bücher)" class="px-3 py-2.5 rounded-xl border border-amber-200 text-sm">
+          <input id="new-translation" required placeholder="Türkçe anlamı" class="px-3 py-2.5 rounded-xl border border-amber-200 text-sm">
+          <select id="new-unit" class="px-3 py-2.5 rounded-xl border border-amber-200 text-sm bg-white"><option>Start</option><option>Lektion 1</option><option>Lektion 2</option><option>Lektion 3</option><option>Lektion 4</option><option>Lektion 5</option><option>Lektion 6</option></select>
+          <input id="new-example" placeholder="Örnek cümle (isteğe bağlı)" class="sm:col-span-2 lg:col-span-4 px-3 py-2.5 rounded-xl border border-amber-200 text-sm">
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 text-amber-300 font-extrabold text-sm"><i class="fa-solid fa-plus mr-1"></i> Kelimeyi Ekle</button>
+        </form>
+        <p class="text-[11px] text-amber-800 mt-2">Eklenen kelimeler bu tarayıcıda saklanır ve sözlükte görünür.</p>
+      </div>
+
+      <div id="dict-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== SEKME 5: FİİL ÇEKİM TABLOLARI ==================== -->
+    <section id="view-verbs" class="hidden space-y-6 animate-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-3xl p-4 border border-slate-200 shadow-sm max-h-[560px] overflow-y-auto">
+          <h3 class="text-xs font-extrabold uppercase text-slate-400 px-2 mb-2">Gute Idee! A1.1 Fiilleri</h3>
+          <div id="verb-sidebar-list" class="space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+            <div>
+              <span id="v-detail-type" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Düzensiz Fiil</span>
+              <h2 id="v-detail-title" class="text-3xl font-black text-slate-900 mt-2">sein <span class="text-lg font-semibold text-slate-500">(olmak)</span></h2>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5">
+              <span class="block text-[11px] font-bold text-slate-400">Kitaptan Örnek Cümle:</span>
+              <span id="v-detail-example" class="text-sm font-bold text-slate-800">"Ich bin 15 Jahre alt."</span>
+            </div>
+          </div>
+
+          <div id="v-detail-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500 mt-auto">
+    <strong>Bahçelievler Anadolu Lisesi</strong> • Almanca Zümresi <em>Gute Idee! A1.1</em> (Start – Lektion 6) Dijital Eğitim Platformu
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. GUTE IDEE! A1.1 TAM KELİME VERİTABANI (START – LEKTION 6)
+    // =========================================================================
+    const VOCAB_DB = [
+      // START
+      { word: "Computer", article: "der", plural: "die Computer", tr: "Bilgisayar", unit: "Start", ex: "Der Computer ist aus den USA." },
+      { word: "Radio", article: "das", plural: "die Radios", tr: "Radyo", unit: "Start", ex: "Das ist ein Radio." },
+      { word: "Gitarre", article: "die", plural: "die Gitarren", tr: "Gitar", unit: "Start", ex: "Spielst du Gitarre?" },
+      { word: "Brücke", article: "die", plural: "die Brücken", tr: "Köprü", unit: "Start", ex: "Die Golden-Gate-Brücke ist berühmt." },
+      { word: "Taxi", article: "das", plural: "die Taxis", tr: "Taksi", unit: "Start", ex: "Das Taxi kommt sofort." },
+      { word: "Fußball", article: "der", plural: "die Fußbälle", tr: "Futbol / Futbol topu", unit: "Start", ex: "Ich spiele gern Fußball." },
+      { word: "Hamburger", article: "der", plural: "die Hamburger", tr: "Hamburger", unit: "Start", ex: "Ich möchte einen Hamburger." },
+      { word: "Hotel", article: "das", plural: "die Hotels", tr: "Otel", unit: "Start", ex: "Das Hotel ist sehr groß." },
+      { word: "Bus", article: "der", plural: "die Busse", tr: "Otobüs", unit: "Start", ex: "Der Bus fährt nach Berlin." },
+      { word: "Museum", article: "das", plural: "die Museen", tr: "Müze", unit: "Start", ex: "Das Museum ist in München." },
+      { word: "Auto", article: "das", plural: "die Autos", tr: "Araba", unit: "Start", ex: "Das Auto kommt aus Deutschland." },
+      { word: "Blume", article: "die", plural: "die Blumen", tr: "Çiçek", unit: "Start", ex: "Die Blume ist schön." },
+      { word: "Zug", article: "der", plural: "die Züge", tr: "Tren", unit: "Start", ex: "Der Zug ist schnell." },
+      { word: "Schiff", article: "das", plural: "die Schiffe", tr: "Gemi", unit: "Start", ex: "Das Schiff kommt aus Brasilien." },
+      { word: "Klavier", article: "das", plural: "die Klaviere", tr: "Piyano", unit: "Start", ex: "Valentina spielt Klavier." },
+      { word: "Fluss", article: "der", plural: "die Flüsse", tr: "Nehir", unit: "Start", ex: "Der Rhein ist ein Fluss." },
+      { word: "Stadt", article: "die", plural: "die Städte", tr: "Şehir", unit: "Start", ex: "Istanbul ist eine große Stadt." },
+      { word: "Hund", article: "der", plural: "die Hunde", tr: "Köpek", unit: "Start", ex: "Mein Hund heißt Bello." },
+      { word: "Fahrrad", article: "das", plural: "die Fahrräder", tr: "Bisiklet", unit: "Start", ex: "Ich fahre mit dem Fahrrad." },
+      { word: "Flugzeug", article: "das", plural: "die Flugzeuge", tr: "Uçak", unit: "Start", ex: "Das Flugzeug fliegt nach Wien." },
+
+      // LEKTION 1
+      { word: "Junge", article: "der", plural: "die Jungen", tr: "Erkek çocuk / Genç", unit: "Lektion 1", ex: "Der Junge heißt Lukas." },
+      { word: "Mädchen", article: "das", plural: "die Mädchen", tr: "Kız çocuk", unit: "Lektion 1", ex: "Das Mädchen kommt aus Österreich." },
+      { word: "Lehrerin", article: "die", plural: "die Lehrerinnen", tr: "Kadın öğretmen", unit: "Lektion 1", ex: "Frau Weber ist unsere Lehrerin." },
+      { word: "Lehrer", article: "der", plural: "die Lehrer", tr: "Erkek öğretmen", unit: "Lektion 1", ex: "Herr Berger ist Deutschlehrer." },
+      { word: "Herr", article: "der", plural: "die Herren", tr: "Bay / Beyefendi", unit: "Lektion 1", ex: "Guten Tag, Herr Müller!" },
+      { word: "Frau", article: "die", plural: "die Frauen", tr: "Bayan / Kadın", unit: "Lektion 1", ex: "Das ist Frau Schmidt." },
+      { word: "Hausaufgabe", article: "die", plural: "die Hausaufgaben", tr: "Ev ödevi", unit: "Lektion 1", ex: "Wir machen die Hausaufgaben." },
+      { word: "Übung", article: "die", plural: "die Übungen", tr: "Alıştırma", unit: "Lektion 1", ex: "Mach bitte Übung vier." },
+      { word: "Handy", article: "das", plural: "die Handys", tr: "Cep telefonu", unit: "Lektion 1", ex: "Mein Handy ist neu." },
+      { word: "Seite", article: "die", plural: "die Seiten", tr: "Sayfa", unit: "Lektion 1", ex: "Öffnet das Buch auf Seite 12." },
+      { word: "Briefmarke", article: "die", plural: "die Briefmarken", tr: "Posta pulu", unit: "Lektion 1", ex: "Die Briefmarke ist aus der Schweiz." },
+      { word: "Land", article: "das", plural: "die Länder", tr: "Ülke", unit: "Lektion 1", ex: "Deutschland ist ein Land in Europa." },
+      { word: "Nummer", article: "die", plural: "die Nummern", tr: "Numara / Sayı", unit: "Lektion 1", ex: "Welche Nummer ist das?" },
+
+      // LEKTION 2
+      { word: "Kugelschreiber", article: "der", plural: "die Kugelschreiber", tr: "Tükenmez kalem", unit: "Lektion 2", ex: "Hast du einen Kugelschreiber?" },
+      { word: "Buch", article: "das", plural: "die Bücher", tr: "Kitap", unit: "Lektion 2", ex: "Das Buch ist sehr interessant." },
+      { word: "Bleistift", article: "der", plural: "die Bleistifte", tr: "Kurşun kalem", unit: "Lektion 2", ex: "Ich schreibe mit dem Bleistift." },
+      { word: "Stuhl", article: "der", plural: "die Stühle", tr: "Sandalye", unit: "Lektion 2", ex: "Der Stuhl ist frei." },
+      { word: "Tisch", article: "der", plural: "die Tische", tr: "Masa", unit: "Lektion 2", ex: "Das Heft liegt auf dem Tisch." },
+      { word: "Fenster", article: "das", plural: "die Fenster", tr: "Pencere", unit: "Lektion 2", ex: "Das Fenster ist groß." },
+      { word: "Zeitung", article: "die", plural: "die Zeitungen", tr: "Gazete", unit: "Lektion 2", ex: "Mein Vater liest die Zeitung." },
+      { word: "Lampe", article: "die", plural: "die Lampen", tr: "Lamba", unit: "Lektion 2", ex: "Die Lampe ist modern." },
+      { word: "Papier", article: "das", plural: "die Papiere", tr: "Kağıt", unit: "Lektion 2", ex: "Ich brauche ein Blatt Papier." },
+      { word: "Heft", article: "das", plural: "die Hefte", tr: "Defter", unit: "Lektion 2", ex: "Schreib die Wörter ins Heft." },
+      { word: "Radiergummi", article: "der", plural: "die Radiergummis", tr: "Silgi", unit: "Lektion 2", ex: "Das ist mein Radiergummi." },
+      { word: "Comic", article: "der", plural: "die Comics", tr: "Çizgi roman", unit: "Lektion 2", ex: "Ich lese gern Comics." },
+      { word: "Vorname", article: "der", plural: "die Vornamen", tr: "Ön ad (İsim)", unit: "Lektion 2", ex: "Mein Vorname ist Kerem." },
+      { word: "Familienname", article: "der", plural: "die Familiennamen", tr: "Soyadı", unit: "Lektion 2", ex: "Wie ist dein Familienname?" },
+      { word: "Beruf", article: "der", plural: "die Berufe", tr: "Meslek", unit: "Lektion 2", ex: "Was bist du von Beruf?" },
+      { word: "Schauspieler", article: "der", plural: "die Schauspieler", tr: "Erkek oyuncu (Aktör)", unit: "Lektion 2", ex: "Er ist ein bekannter Schauspieler." },
+      { word: "Schauspielerin", article: "die", plural: "die Schauspielerinnen", tr: "Kadın oyuncu (Aktris)", unit: "Lektion 2", ex: "Sie ist Schauspielerin." },
+      { word: "Kaufhaus", article: "das", plural: "die Kaufhäuser", tr: "Büyük mağaza / AVM", unit: "Lektion 2", ex: "Wir gehen ins Kaufhaus." },
+      { word: "Musiker", article: "der", plural: "die Musiker", tr: "Müzisyen", unit: "Lektion 2", ex: "Mozart war ein großer Musiker." },
+      { word: "Sportler", article: "der", plural: "die Sportler", tr: "Sporcu", unit: "Lektion 2", ex: "Er ist Sportler von Beruf." },
+      { word: "Telefonnummer", article: "die", plural: "die Telefonnummern", tr: "Telefon numarası", unit: "Lektion 2", ex: "Wie ist deine Telefonnummer?" },
+      { word: "Fehler", article: "der", plural: "die Fehler", tr: "Hata / Yanlış", unit: "Lektion 2", ex: "Das ist kein Fehler." },
+      { word: "Konzert", article: "das", plural: "die Konzerte", tr: "Konser", unit: "Lektion 2", ex: "Das Konzert beginnt um 20 Uhr." },
+      { word: "Party", article: "die", plural: "die Partys", tr: "Parti", unit: "Lektion 2", ex: "Am Samstag ist eine Party." },
+
+      // LEKTION 3
+      { word: "Tag", article: "der", plural: "die Tage", tr: "Gün", unit: "Lektion 3", ex: "Guten Tag!" },
+      { word: "Wochentag", article: "der", plural: "die Wochentage", tr: "Haftanın günü", unit: "Lektion 3", ex: "Montag ist ein Wochentag." },
+      { word: "Montag", article: "der", plural: "die Montage", tr: "Pazartesi", unit: "Lektion 3", ex: "Am Montag habe ich Deutsch." },
+      { word: "Dienstag", article: "der", plural: "die Dienstage", tr: "Salı", unit: "Lektion 3", ex: "Dienstag ist der zweite Tag." },
+      { word: "Mittwoch", article: "der", plural: "die Mittwoche", tr: "Çarşamba", unit: "Lektion 3", ex: "Am Mittwoch spielen wir Tennis." },
+      { word: "Donnerstag", article: "der", plural: "die Donnerstage", tr: "Perşembe", unit: "Lektion 3", ex: "Hast du am Donnerstag Zeit?" },
+      { word: "Freitag", article: "der", plural: "die Freitage", tr: "Cuma", unit: "Lektion 3", ex: "Freitag ist mein Lieblingstag." },
+      { word: "Samstag", article: "der", plural: "die Samstage", tr: "Cumartesi", unit: "Lektion 3", ex: "Am Samstag schlafe ich lange." },
+      { word: "Sonntag", article: "der", plural: "die Sonntage", tr: "Pazar", unit: "Lektion 3", ex: "Am Sonntag besuchen wir Oma." },
+      { word: "Schüler", article: "der", plural: "die Schüler", tr: "Erkek öğrenci", unit: "Lektion 3", ex: "Die Schüler lernen fleißig." },
+      { word: "Schülerin", article: "die", plural: "die Schülerinnen", tr: "Kız öğrenci", unit: "Lektion 3", ex: "Elif ist Schülerin in Klasse 9-A." },
+      { word: "Freund", article: "der", plural: "die Freunde", tr: "Erkek arkadaş", unit: "Lektion 3", ex: "Das ist mein bester Freund." },
+      { word: "Freundin", article: "die", plural: "die Freundinnen", tr: "Kız arkadaş", unit: "Lektion 3", ex: "Meine Freundin wohnt in Izmir." },
+      { word: "Woche", article: "die", plural: "die Wochen", tr: "Hafta", unit: "Lektion 3", ex: "Eine Woche hat sieben Tage." },
+      { word: "Lied", article: "das", plural: "die Lieder", tr: "Şarkı", unit: "Lektion 3", ex: "Das Lied ist sehr schön." },
+      { word: "Film", article: "der", plural: "die Filme", tr: "Film", unit: "Lektion 3", ex: "Wir sehen einen Film im Kino." },
+      { word: "Buchstabe", article: "der", plural: "die Buchstaben", tr: "Harf", unit: "Lektion 3", ex: "Das Wort hat acht Buchstaben." },
+      { word: "Klasse", article: "die", plural: "die Klassen", tr: "Sınıf", unit: "Lektion 3", ex: "Unsere Klasse ist super." },
+      { word: "Test", article: "der", plural: "die Tests", tr: "Sınav / Test", unit: "Lektion 3", ex: "Morgen schreiben wir einen Test." },
+      { word: "Kino", article: "das", plural: "die Kinos", tr: "Sinema", unit: "Lektion 3", ex: "Gehen wir ins Kino?" },
+      { word: "Mensch", article: "der", plural: "die Menschen", tr: "İnsan", unit: "Lektion 3", ex: "Viele Menschen mögen Musik." },
+
+      // LEKTION 4
+      { word: "Vater", article: "der", plural: "die Väter", tr: "Baba", unit: "Lektion 4", ex: "Mein Vater arbeitet als Ingenieur." },
+      { word: "Mutter", article: "die", plural: "die Mütter", tr: "Anne", unit: "Lektion 4", ex: "Meine Mutter ist Ärztin." },
+      { word: "Sohn", article: "der", plural: "die Söhne", tr: "Erkek evlat (Oğul)", unit: "Lektion 4", ex: "Ihr Sohn ist 14 Jahre alt." },
+      { word: "Tochter", article: "die", plural: "die Töchter", tr: "Kız evlat (Kız)", unit: "Lektion 4", ex: "Meine Tochter lernt Deutsch." },
+      { word: "Bruder", article: "der", plural: "die Brüder", tr: "Erkek kardeş", unit: "Lektion 4", ex: "Mein Bruder spielt Gitarre." },
+      { word: "Schwester", article: "die", plural: "die Schwestern", tr: "Kız kardeş", unit: "Lektion 4", ex: "Meine Schwester heißt Defne." },
+      { word: "Arzt", article: "der", plural: "die Ärzte", tr: "Erkek doktor", unit: "Lektion 4", ex: "Der Arzt hilft den Menschen." },
+      { word: "Ärztin", article: "die", plural: "die Ärztinnen", tr: "Kadın doktor", unit: "Lektion 4", ex: "Meine Tante ist Ärztin." },
+      { word: "Ingenieur", article: "der", plural: "die Ingenieure", tr: "Mühendis", unit: "Lektion 4", ex: "Er ist Ingenieur von Beruf." },
+      { word: "Architekt", article: "der", plural: "die Architekten", tr: "Mimar", unit: "Lektion 4", ex: "Der Architekt plant ein Haus." },
+      { word: "Student", article: "der", plural: "die Studenten", tr: "Üniversite öğrencisi (E)", unit: "Lektion 4", ex: "Mein Cousin ist Student." },
+      { word: "Studentin", article: "die", plural: "die Studentinnen", tr: "Üniversite öğrencisi (K)", unit: "Lektion 4", ex: "Sie ist Studentin in Ankara." },
+      { word: "Großvater", article: "der", plural: "die Großväter", tr: "Dede / Büyükbaba", unit: "Lektion 4", ex: "Mein Großvater erzählt Geschichten." },
+      { word: "Großmutter", article: "die", plural: "die Großmütter", tr: "Büyükanne / Nine", unit: "Lektion 4", ex: "Meine Großmutter kocht sehr gut." },
+      { word: "Tante", article: "die", plural: "die Tanten", tr: "Teyze / Hala", unit: "Lektion 4", ex: "Meine Tante wohnt in Berlin." },
+      { word: "Onkel", article: "der", plural: "die Onkel", tr: "Amca / Dayı", unit: "Lektion 4", ex: "Mein Onkel hat ein Motorrad." },
+      { word: "Kind", article: "das", plural: "die Kinder", tr: "Çocuk", unit: "Lektion 4", ex: "Die Kinder spielen im Park." },
+      { word: "Katze", article: "die", plural: "die Katzen", tr: "Kedi", unit: "Lektion 4", ex: "Die Katze schläft auf dem Stuhl." },
+      { word: "Motorrad", article: "das", plural: "die Motorräder", tr: "Motosiklet", unit: "Lektion 4", ex: "Das Motorrad ist sehr schnell." },
+      { word: "Zeitschrift", article: "die", plural: "die Zeitschriften", tr: "Dergi", unit: "Lektion 4", ex: "Ich kaufe eine Zeitschrift." },
+
+      // LEKTION 5
+      { word: "Restaurant", article: "das", plural: "die Restaurants", tr: "Restoran", unit: "Lektion 5", ex: "Wir essen im Restaurant." },
+      { word: "Speisekarte", article: "die", plural: "die Speisekarten", tr: "Menü / Yemek listesi", unit: "Lektion 5", ex: "Die Speisekarte, bitte!" },
+      { word: "Hähnchen", article: "das", plural: "die Hähnchen", tr: "Tavuk (kızarmış)", unit: "Lektion 5", ex: "Ich nehme Hähnchen mit Reis." },
+      { word: "Brot", article: "das", plural: "die Brote", tr: "Ekmek", unit: "Lektion 5", ex: "Wir kaufen frisches Brot." },
+      { word: "Wurst", article: "die", plural: "die Würste", tr: "Sosis / Sucuk", unit: "Lektion 5", ex: "Isst du gern Wurst?" },
+      { word: "Fisch", article: "der", plural: "die Fische", tr: "Balık", unit: "Lektion 5", ex: "Fisch ist sehr gesund." },
+      { word: "Orangensaft", article: "der", plural: "die Orangensäfte", tr: "Portakal suyu", unit: "Lektion 5", ex: "Ich trinke gern Orangensaft." },
+      { word: "Tee", article: "der", plural: "die Tees", tr: "Çay", unit: "Lektion 5", ex: "Möchtest du einen Tee?" },
+      { word: "Kaffee", article: "der", plural: "die Kaffees", tr: "Kahve", unit: "Lektion 5", ex: "Mein Vater trinkt Kaffee." },
+      { word: "Ei", article: "das", plural: "die Eier", tr: "Yumurta", unit: "Lektion 5", ex: "Zum Frühstück esse ich ein Ei." },
+      { word: "Tomate", article: "die", plural: "die Tomaten", tr: "Domates", unit: "Lektion 5", ex: "Die Tomaten sind rot." },
+      { word: "Kartoffel", article: "die", plural: "die Kartoffeln", tr: "Patates", unit: "Lektion 5", ex: "Ich mag Kartoffeln." },
+      { word: "Apfel", article: "der", plural: "die Äpfel", tr: "Elma", unit: "Lektion 5", ex: "Der Apfel schmeckt süß." },
+      { word: "Banane", article: "die", plural: "die Bananen", tr: "Muz", unit: "Lektion 5", ex: "Ich esse eine Banane." },
+      { word: "Gurke", article: "die", plural: "die Gurken", tr: "Salatalık", unit: "Lektion 5", ex: "Für den Salat brauchen wir eine Gurke." },
+      { word: "Getränk", article: "das", plural: "die Getränke", tr: "İçecek", unit: "Lektion 5", ex: "Was möchtest du als Getränk?" },
+      { word: "Salat", article: "der", plural: "die Salate", tr: "Salata", unit: "Lektion 5", ex: "Ich nehme den großen Salat." },
+      { word: "Brötchen", article: "das", plural: "die Brötchen", tr: "Küçük ekmek / Sandviç ekmeği", unit: "Lektion 5", ex: "Wir essen Käsebrötchen." },
+      { word: "Kuchen", article: "der", plural: "die Kuchen", tr: "Pasta / Kek", unit: "Lektion 5", ex: "Der Kuchen ist lecker." },
+      { word: "Suppe", article: "die", plural: "die Suppen", tr: "Çorba", unit: "Lektion 5", ex: "Die Tomatensuppe ist heiß." },
+
+      // LEKTION 6
+      { word: "Schulfach", article: "das", plural: "die Schulfächer", tr: "Okul dersi", unit: "Lektion 6", ex: "Deutsch ist mein Lieblingsschulfach." },
+      { word: "Schule", article: "die", plural: "die Schulen", tr: "Okul", unit: "Lektion 6", ex: "Unsere Schule heißt Bahçelievler Anadolu Lisesi." },
+      { word: "Bauer", article: "der", plural: "die Bauern", tr: "Çiftçi", unit: "Lektion 6", ex: "Der Bauer arbeitet auf dem Feld." },
+      { word: "Wahlfach", article: "das", plural: "die Wahlfächer", tr: "Seçmeli ders", unit: "Lektion 6", ex: "Informatik ist ein Wahlfach." },
+      { word: "Stundenplan", article: "der", plural: "die Stundenpläne", tr: "Ders programı", unit: "Lektion 6", ex: "Am Montag stehen sechs Fächer im Stundenplan." },
+      { word: "Kurs", article: "der", plural: "die Kurse", tr: "Kurs", unit: "Lektion 6", ex: "Ich besuche einen Deutschkurs." },
+      { word: "Zeit", article: "die", plural: "die Zeiten", tr: "Zaman / Vakit", unit: "Lektion 6", ex: "Hast du heute Nachmittag Zeit?" },
+      { word: "Rätsel", article: "das", plural: "die Rätsel", tr: "Bilmece / Bulmaca", unit: "Lektion 6", ex: "Wir lösen ein Rätsel." },
+      { word: "Antwort", article: "die", plural: "die Antworten", tr: "Cevap / Yanıt", unit: "Lektion 6", ex: "Die Antwort ist richtig!" },
+      { word: "Webseite", article: "die", plural: "die Webseiten", tr: "Web sitesi", unit: "Lektion 6", ex: "Das ist unsere Schulwebseite." },
+      { word: "Praktikum", article: "das", plural: "die Praktika", tr: "Staj", unit: "Lektion 6", ex: "Er macht ein Praktikum im Krankenhaus." },
+      { word: "Pause", article: "die", plural: "die Pausen", tr: "Teneffüs / Mola", unit: "Lektion 6", ex: "In der Pause sprechen wir miteinander." },
+      { word: "Problem", article: "das", plural: "die Probleme", tr: "Sorun / Problem", unit: "Lektion 6", ex: "Kein Problem!" },
+      { word: "Berg", article: "der", plural: "die Berge", tr: "Dağ", unit: "Lektion 6", ex: "Wir wandern in den Bergen." },
+      { word: "Meer", article: "das", plural: "die Meere", tr: "Deniz", unit: "Lektion 6", ex: "Im Sommer fahren wir ans Meer." },
+      { word: "Glas", article: "das", plural: "die Gläser", tr: "Bardak / Cam", unit: "Lektion 6", ex: "Ich möchte ein Glas Wasser." }
+    ];
+
+    // =========================================================================
+    // 2. FİİL ÇEKİMLERİ VERİTABANI (PRÄSENS)
+    // =========================================================================
+    const VERBS_DB = [
+      { inf: "sein", tr: "olmak", type: "Düzensiz Fiil", ex: "Ich bin Schüler am Bahçelievler Anadolu Lisesi.", forms: { ich: "bin", du: "bist", "er/sie/es": "ist", wir: "sind", ihr: "seid", "sie/Sie": "sind" } },
+      { inf: "haben", tr: "sahip olmak", type: "Düzensiz Fiil", ex: "Wir haben am Freitag Deutschunterricht.", forms: { ich: "habe", du: "hast", "er/sie/es": "hat", wir: "haben", ihr: "habt", "sie/Sie": "haben" } },
+      { inf: "essen", tr: "yemek yemek", type: "Sesli Harf Değişimi (e → i)", ex: "Er isst gern Hähnchen mit Reis.", forms: { ich: "esse", du: "isst", "er/sie/es": "isst", wir: "essen", ihr: "esst", "sie/Sie": "essen" } },
+      { inf: "nehmen", tr: "almak / tercih etmek", type: "Sesli Harf Değişimi (e → i)", ex: "Was nimmst du zum Frühstück?", forms: { ich: "nehme", du: "nimmst", "er/sie/es": "nimmt", wir: "nehmen", ihr: "nehmt", "sie/Sie": "nehmen" } },
+      { inf: "sprechen", tr: "konuşmak", type: "Sesli Harf Değişimi (e → i)", ex: "Sie spricht Deutsch und Englisch.", forms: { ich: "spreche", du: "sprichst", "er/sie/es": "spricht", wir: "sprechen", ihr: "sprecht", "sie/Sie": "sprechen" } },
+      { inf: "lesen", tr: "okumak", type: "Sesli Harf Değişimi (e → ie)", ex: "Liest du gern Bücher?", forms: { ich: "lese", du: "liest", "er/sie/es": "liest", wir: "lesen", ihr: "lest", "sie/Sie": "lesen" } },
+      { inf: "schlafen", tr: "uyumak", type: "Sesli Harf Değişimi (a → ä)", ex: "Am Sonntag schläft er lange.", forms: { ich: "schlafe", du: "schläfst", "er/sie/es": "schläft", wir: "schlafen", ihr: "schlaft", "sie/Sie": "schlafen" } },
+      { inf: "fahren", tr: "gitmek (araçla)", type: "Sesli Harf Değişimi (a → ä)", ex: "Fährst du mit dem Bus zur Schule?", forms: { ich: "fahre", du: "fährst", "er/sie/es": "fährt", wir: "fahren", ihr: "fahrt", "sie/Sie": "fahren" } },
+      { inf: "können", tr: "-ebilmek (yetenek)", type: "Modal Fiil", ex: "Ich kann gut Klavier spielen.", forms: { ich: "kann", du: "kannst", "er/sie/es": "kann", wir: "können", ihr: "könnt", "sie/Sie": "können" } },
+      { inf: "müssen", tr: "zorunda olmak", type: "Modal Fiil", ex: "Wir müssen für den Test lernen.", forms: { ich: "muss", du: "musst", "er/sie/es": "muss", wir: "müssen", ihr: "müsst", "sie/Sie": "müssen" } },
+      { inf: "mögen", tr: "sevmek / hoşlanmak", type: "Modal Fiil", ex: "Magst du Schokolade?", forms: { ich: "mag", du: "magst", "er/sie/es": "mag", wir: "mögen", ihr: "mögt", "sie/Sie": "mögen" } },
+      { inf: "möchten", tr: "istemek (kibar)", type: "Modal Fiil Formu", ex: "Ich möchte ein Glas Wasser, bitte.", forms: { ich: "möchte", du: "möchtest", "er/sie/es": "möchte", wir: "möchten", ihr: "möchtet", "sie/Sie": "möchten" } },
+      { inf: "kommen", tr: "gelmek", type: "Düzenli Fiil", ex: "Woher kommst du? Ich komme aus Istanbul.", forms: { ich: "komme", du: "kommst", "er/sie/es": "kommt", wir: "kommen", ihr: "kommt", "sie/Sie": "kommen" } },
+      { inf: "heißen", tr: "adı olmak", type: "Düzenli Fiil (-ß)", ex: "Wie heißt du? Ich heiße Zeynep.", forms: { ich: "heiße", du: "heißt", "er/sie/es": "heißt", wir: "heißen", ihr: "heißt", "sie/Sie": "heißen" } },
+      { inf: "wohnen", tr: "yaşamak / ikamet etmek", type: "Düzenli Fiil", ex: "Wir wohnen in Bahçelievler.", forms: { ich: "wohne", du: "wohnst", "er/sie/es": "wohnt", wir: "wohnen", ihr: "wohnt", "sie/Sie": "wohnen" } }
+    ];
+
+    // 6. Soru Çeşidi: Cümle Tamamlama (Boşluk Doldurma) Havuzu
+    const CLOZE_DB = [
+      { sentence: "___ Computer kommt aus den USA.", blank: "Der", options: ["Der", "Die", "Das", "Den"], unit: "Start", explain: "'Computer' kelimesinin artikeli 'der'dir." },
+      { sentence: "Wie ___ du? — Ich heiße Lukas.", blank: "heißt", options: ["heißt", "heiße", "heißen", "heißst"], unit: "Lektion 1", explain: "'du' zamiri ile 'heißen' fiili 'heißt' şeklinde çekimlenir." },
+      { sentence: "Woher ___ ihr? — Wir kommen aus der Türkei.", blank: "kommt", options: ["kommt", "kommen", "kommst", "komme"], unit: "Lektion 1", explain: "'ihr' (siz) zamiri ile fiil '-t' eki alır: kommt." },
+      { sentence: "Das ist ___ Buch. Es ist sehr interessant.", blank: "ein", options: ["ein", "eine", "einen", "der"], unit: "Lektion 2", explain: "'das Buch' nötr olduğu için belirsiz artikeli 'ein' olur." },
+      { sentence: "___ du am Montag Zeit?", blank: "Hast", options: ["Hast", "Habst", "Hat", "Haben"], unit: "Lektion 3", explain: "'haben' fiili 'du' zamirinde 'hast' olur." },
+      { sentence: "Freitag ist mein ___.", blank: "Lieblingstag", options: ["Lieblingstag", "Wochenende", "Schulfach", "Speisekarte"], unit: "Lektion 3", explain: "Cuma en sevilen gündür: 'mein Lieblingstag'." },
+      { sentence: "Meine Mutter ist ___ von Beruf.", blank: "Ärztin", options: ["Ärztin", "Arzt", "Bruder", "Onkel"], unit: "Lektion 4", explain: "'Meine Mutter' (kadın) için meslek 'Ärztin' olmalıdır." },
+      { sentence: "Maria ___ gern Spinat und Kartoffeln.", blank: "isst", options: ["isst", "esst", "esse", "essen"], unit: "Lektion 5", explain: "'essen' fiilinde e → i değişimi olur: Maria (sie) isst." },
+      { sentence: "Ich ___ bitte einen Orangensaft.", blank: "möchte", options: ["möchte", "möchtest", "möchtet", "mögen"], unit: "Lektion 5", explain: "'ich' zamiri ile 'möchte' kullanılır." },
+      { sentence: "Was ___ du im Restaurant? — Ich nehme Fisch.", blank: "nimmst", options: ["nimmst", "nehmst", "nimmt", "nehme"], unit: "Lektion 5", explain: "'nehmen' fiili 'du' zamirinde 'nimmst' olarak çekimlenir." },
+      { sentence: "Wir ___ am Dienstag einen Mathetest schreiben.", blank: "müssen", options: ["müssen", "muss", "musst", "müsst"], unit: "Lektion 6", explain: "'wir' zamiri ile modal fiil mastar kalır: müssen." },
+      { sentence: "Welche Sprachen ___ du? — Türkisch und Deutsch.", blank: "sprichst", options: ["sprichst", "sprechst", "spricht", "spreche"], unit: "Lektion 6", explain: "'sprechen' fiilinde e → i değişimi vardır: du sprichst." }
+    ];
+
+    // =========================================================================
+    // 3. BAHÇELİEVLER ANADOLU LİSESİ ÖĞRENCİ VERİTABANI & GÜNLÜK ÖDEVLER
+    // =========================================================================
+    // Sıralamada yalnızca gerçek kayıt formundan oluşturulan hesaplar bulunur.
+    const SEED_STUDENTS = [];
+
+    const DAILY_HOMEWORKS = [
+      { id: "hw_art", title: "Artikel Hakimiyeti (der/die/das)", desc: "Sınavda 8 artikel sorusunu doğru yanıtla.", target: 8, bonus: 50, color: "blue", icon: "fa-tags" },
+      { id: "hw_voc", title: "Kelime Dağarcığı (DE ↔ TR)", desc: "Toplam 10 kelime anlamı veya ters çeviri sorusu bil.", target: 10, bonus: 60, color: "emerald", icon: "fa-book" },
+      { id: "hw_vrb", title: "Fiil Çekimi & Cümle Kurma", desc: "6 fiil çekimi veya cümle tamamlama sorusunu doğru çöz.", target: 6, bonus: 60, color: "rose", icon: "fa-bolt" },
+      { id: "hw_str", title: "Hatasız Seri (Combo)", desc: "Sınavda üst üste 5 soruyu yanlışsız tamamla.", target: 5, bonus: 80, color: "amber", icon: "fa-fire" }
+    ];
+
+    // =========================================================================
+    // 4. UYGULAMA DURUMU & KALICI DEPOLAMA (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = "bal_gute_idee_a11_v3";
+
+    let state = {
+      accounts: [],
+      customWords: [],
+      activeUsername: null,
+      dateKey: new Date().toLocaleDateString("tr-TR")
+    };
+
+    let lbScope = "SCHOOL"; // 'SCHOOL' | 'CLASS'
+
+    function initStorage() {
+      try {
+        // Önceki sürümdeki tüm öğrenci hesaplarını ve oturum bilgisini temizle.
+        localStorage.removeItem("bal_gute_idee_a11_v2");
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          // Eski sürümdeki sahte/örnek öğrencileri ve misafir hesabını temizle.
+          // Yalnızca kayıt formuyla oluşturulmuş hesaplar tutulur.
+          state.accounts = (Array.isArray(parsed.accounts) ? parsed.accounts : [])
+            .filter(a => a && a.isCustom === true && a.username !== "misafir.bal")
+            .map(a => ({
+              ...a,
+              dailyProgress: a.dailyProgress || { art: 0, voc: 0, vrb: 0, maxStreak: 0 },
+              claimedHw: Array.isArray(a.claimedHw) ? a.claimedHw : []
+            }));
+          state.customWords = Array.isArray(parsed.customWords) ? parsed.customWords : [];
+          const savedActive = parsed.activeUsername || null;
+          state.activeUsername = state.accounts.some(a => a.username === savedActive) ? savedActive : null;
+          state.dateKey = parsed.dateKey || new Date().toLocaleDateString("tr-TR");
+        } else {
+          state.accounts = [];
+          state.customWords = [];
+          state.activeUsername = null;
+          state.dateKey = new Date().toLocaleDateString("tr-TR");
+        }
+        saveStorage();
+      } catch (e) {
+        state.accounts = [];
+        state.customWords = [];
+        state.activeUsername = null;
+        state.dateKey = new Date().toLocaleDateString("tr-TR");
+        saveStorage();
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getActiveUser() {
+      if (!state.activeUsername) return null;
+      const u = state.accounts.find(a => a.username === state.activeUsername);
+      if (u) {
+        if (!u.dailyProgress) u.dailyProgress = { art: 0, voc: 0, vrb: 0, maxStreak: 0 };
+        if (!u.claimedHw) u.claimedHw = [];
+      }
+      return u || null;
+    }
+
+    // =========================================================================
+    // 5. GİRİŞ & HESAP OLUŞTURMA MANTIĞI
+    // =========================================================================
+    function switchAuthTab(mode) {
+      const loginTab = document.getElementById("auth-tab-login");
+      const regTab = document.getElementById("auth-tab-register");
+      const loginForm = document.getElementById("login-form");
+      const regForm = document.getElementById("register-form");
+
+      if (mode === "login") {
+        loginTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer";
+        regTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-800 transition cursor-pointer";
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+      } else {
+        regTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-900 shadow-sm transition cursor-pointer";
+        loginTab.className = "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-slate-500 hover:text-slate-800 transition cursor-pointer";
+        regForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      }
+    }
+
+    function renderSavedAccountChips() {
+      const customUsers = state.accounts.filter(a => a.isCustom);
+      const box = document.getElementById("saved-accounts-box");
+      const list = document.getElementById("saved-accounts-list");
+      if (customUsers.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      list.innerHTML = customUsers.map(u => `
+        <button type="button" onclick="fillAndLogin('${u.username}', '${u.password}')"
+          class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 border border-slate-200 text-xs font-bold text-slate-800 transition cursor-pointer">
+          ${u.firstName} ${u.lastName} (${u.className})
+        </button>
+      `).join("");
+    }
+
+    function fillAndLogin(username, password) {
+      document.getElementById("login-username").value = username;
+      document.getElementById("login-password").value = password;
+      state.activeUsername = username;
+      saveStorage();
+      enterApp();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const uname = document.getElementById("login-username").value.trim().toLowerCase();
+      const pass = document.getElementById("login-password").value.trim();
+
+      const found = state.accounts.find(a => a.username.toLowerCase() === uname && a.password === pass);
+      if (!found) {
+        showToast("Kullanıcı adı veya şifre hatalı. Önce yeni hesap oluşturmalısın.", "error");
+        return;
+      }
+      state.activeUsername = found.username;
+      saveStorage();
+      enterApp();
+    }
+
+    function toggleRegisterRole() {
+      const isTeacher = document.getElementById("reg-role").value === "teacher";
+      const classWrap = document.getElementById("reg-class-wrap");
+      const classSelect = document.getElementById("reg-class");
+      classWrap.classList.toggle("hidden", isTeacher);
+      classSelect.required = !isTeacher;
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const role = document.getElementById("reg-role").value;
+      const firstName = document.getElementById("reg-firstname").value.trim();
+      const lastName = document.getElementById("reg-lastname").value.trim();
+      const className = role === "teacher" ? "Öğretmen" : document.getElementById("reg-class").value;
+      const username = document.getElementById("reg-username").value.trim().toLowerCase().replace(/\s+/g, ".");
+      const password = document.getElementById("reg-password").value.trim();
+
+      if (state.accounts.some(a => a.username.toLowerCase() === username)) {
+        showToast("Bu kullanıcı adı zaten alınmış, başka bir tane seç!", "error");
+        return;
+      }
+
+      const newAccount = {
+        username,
+        password,
+        firstName,
+        lastName,
+        className,
+        role,
+        points: role === "teacher" ? 0 : 100, // Yeni kayıt hoş geldin puanı
+        streak: 0,
+        hwDone: 0,
+        isCustom: true,
+        dailyProgress: { art: 0, voc: 0, vrb: 0, maxStreak: 0 },
+        claimedHw: []
+      };
+
+      state.accounts.push(newAccount);
+      state.activeUsername = newAccount.username;
+      saveStorage();
+      showToast(role === "teacher" ? `Hoş geldin ${firstName}! Öğretmen hesabın oluşturuldu.` : `Hoş geldin ${firstName}! Bahçelievler A.L. (${className}) hesabın oluşturuldu (+100p).`, role === "teacher" ? "success" : "bonus");
+      enterApp();
+    }
+
+
+    function logoutUser() {
+      stopQuizTimer();
+      state.activeUsername = null;
+      saveStorage();
+      renderSavedAccountChips();
+      document.getElementById("auth-screen").classList.remove("hidden");
+    }
+
+    function enterApp() {
+      document.getElementById("auth-screen").classList.add("hidden");
+      refreshAllUI();
+      switchMainTab("dashboard");
+    }
+
+    // =========================================================================
+    // 6. OKUL & SINIF SIRALAMASI HESAPLAMA VE UI GÜNCELLEME
+    // =========================================================================
+    function getRankings(user) {
+      const schoolSorted = state.accounts.filter(a => a.role !== "teacher").sort((a, b) => b.points - a.points);
+      const schoolRank = schoolSorted.findIndex(s => s.username === user.username) + 1;
+      const schoolTotal = schoolSorted.length;
+
+      const classSorted = schoolSorted.filter(s => s.className === user.className);
+      const classRank = classSorted.findIndex(s => s.username === user.username) + 1;
+      const classTotal = classSorted.length;
+
+      return { schoolSorted, schoolRank, schoolTotal, classSorted, classRank, classTotal };
+    }
+
+    function refreshAllUI() {
+      const user = getActiveUser();
+      if (!user) return;
+
+      const ranks = getRankings(user);
+
+      // Header güncelleme
+      document.getElementById("hdr-school-rank").textContent = `${ranks.schoolRank}. / ${ranks.schoolTotal}`;
+      document.getElementById("hdr-class-rank").textContent = `${user.className}: ${ranks.classRank}. / ${ranks.classTotal}`;
+      document.getElementById("hdr-points").textContent = user.points;
+      document.getElementById("hdr-streak").textContent = user.streak;
+      document.getElementById("hdr-user-label").textContent = `${user.firstName} (${user.className})`;
+
+      // Dashboard güncelleme
+      document.getElementById("dash-class-badge").textContent = user.className;
+      document.getElementById("dash-fullname").textContent = `${user.firstName} ${user.lastName}`;
+      document.getElementById("dash-school-rank-big").textContent = `#${ranks.schoolRank} / ${ranks.schoolTotal}`;
+      document.getElementById("dash-class-rank-big").textContent = `#${ranks.classRank} / ${ranks.classTotal}`;
+      document.getElementById("dash-class-subtext").textContent = `${user.className} Şubesi`;
+      document.getElementById("dash-points-big").textContent = user.points;
+      document.getElementById("dash-hw-big").textContent = `${user.claimedHw.length} / ${DAILY_HOMEWORKS.length}`;
+      document.getElementById("dash-date-badge").textContent = state.dateKey;
+
+      renderDailyHomework(user);
+      renderTop5Preview(ranks.schoolSorted, user);
+      renderFullLeaderboard(user, ranks);
+    }
+
+    function renderDailyHomework(user) {
+      const container = document.getElementById("daily-homework-list");
+      const getVal = (id) => {
+        if (id === "hw_art") return user.dailyProgress.art;
+        if (id === "hw_voc") return user.dailyProgress.voc;
+        if (id === "hw_vrb") return user.dailyProgress.vrb;
+        if (id === "hw_str") return Math.max(user.streak, user.dailyProgress.maxStreak || 0);
+        return 0;
+      };
+
+      const colorMap = {
+        blue: "bg-blue-600",
+        emerald: "bg-emerald-600",
+        rose: "bg-rose-600",
+        amber: "bg-amber-500"
+      };
+
+      container.innerHTML = DAILY_HOMEWORKS.map(hw => {
+        const cur = Math.min(getVal(hw.id), hw.target);
+        const pct = Math.round((cur / hw.target) * 100);
+        const done = user.claimedHw.includes(hw.id);
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border ${done ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-sm card-lift">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl ${done ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-700'} flex items-center justify-center shrink-0">
+                  <i class="fa-solid ${done ? 'fa-check' : hw.icon}"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="font-extrabold text-sm text-slate-900">${hw.title}</h4>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                      ${done ? 'Tamamlandı ✓' : '+' + hw.bonus + 'p Bonus'}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">${hw.desc}</p>
+                </div>
+              </div>
+              ${!done ? `<button onclick="switchMainTab('quiz')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 text-xs font-bold shrink-0 cursor-pointer">Çöz</button>` : ''}
+            </div>
+            <div class="mt-3 flex items-center gap-3">
+              <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${done ? 'bg-emerald-500' : colorMap[hw.color]} transition-all" style="width:${pct}%"></div>
+              </div>
+              <span class="text-xs font-extrabold text-slate-600">${cur}/${hw.target}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTop5Preview(schoolSorted, user) {
+      const box = document.getElementById("dash-top5-list");
+      box.innerHTML = schoolSorted.slice(0, 5).map((st, idx) => {
+        const isMe = st.username === user.username;
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl border ${isMe ? 'bg-amber-50 border-amber-400' : 'bg-slate-50 border-slate-100'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'} text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900 truncate">${st.firstName} ${st.lastName} ${isMe ? '(Sen)' : ''}</div>
+                <div class="text-[10px] font-bold text-slate-400">${st.className} Şubesi</div>
+              </div>
+            </div>
+            <span class="text-xs font-black text-slate-900">${st.points}p</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setLeaderboardScope(scope) {
+      lbScope = scope;
+      const btnSchool = document.getElementById("lb-filter-school");
+      const btnClass = document.getElementById("lb-filter-class");
+      if (scope === "SCHOOL") {
+        btnSchool.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-amber-400 shadow transition cursor-pointer";
+        btnClass.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      } else {
+        btnClass.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-amber-400 shadow transition cursor-pointer";
+        btnSchool.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      }
+      refreshAllUI();
+    }
+
+    function renderFullLeaderboard(user, ranks) {
+      document.getElementById("lb-my-class-name").textContent = user.className;
+      document.getElementById("lb-my-summary-banner").innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-black flex items-center justify-center">${user.className}</div>
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">${user.firstName} ${user.lastName}</div>
+            <div class="text-xs text-slate-600">Bahçelievler Anadolu Lisesi • <strong>Okulda ${ranks.schoolRank}.</strong> | <strong>${user.className} Sınıfında ${ranks.classRank}.</strong></div>
+          </div>
+        </div>
+        <div class="text-right">
+          <span class="text-lg font-black text-slate-900">${user.points} Puan</span>
+        </div>
+      `;
+
+      const list = lbScope === "SCHOOL" ? ranks.schoolSorted : ranks.classSorted;
+      const tbody = document.getElementById("leaderboard-table-body");
+      tbody.innerHTML = list.map((st, idx) => {
+        const isMe = st.username === user.username;
+        const rank = idx + 1;
+        const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+        return `
+          <tr class="${isMe ? 'bg-amber-50/90 font-bold' : 'hover:bg-slate-50'}">
+            <td class="py-3 px-3 font-black text-slate-800">${medal}</td>
+            <td class="py-3 px-3">
+              <span class="text-slate-900 font-bold">${st.firstName} ${st.lastName}</span>
+              ${isMe ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded bg-slate-900 text-amber-400 font-extrabold">SEN</span>' : ''}
+            </td>
+            <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold">${st.className}</span></td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-600">${st.claimedHw ? st.claimedHw.length : (st.hwDone || 0)}/4</td>
+            <td class="py-3 px-3 text-xs font-bold text-orange-600">${st.streak} 🔥</td>
+            <td class="py-3 px-3 text-right font-black text-slate-900">${st.points}p</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 7. 2 DAKİKALIK SÜRELİ SINAV MOTORU & 6 FARKLI SORU ÇEŞİDİ
+    // =========================================================================
+    let quizTimerInterval = null;
+    let timeLeftSec = 120;
+    let sessionStats = { correct: 0, wrong: 0, points: 0 };
+    let currentQ = null;
+    let questionLocked = false;
+
+    function startNewQuizSession() {
+      stopQuizTimer();
+      timeLeftSec = 120;
+      sessionStats = { correct: 0, wrong: 0, points: 0 };
+      updateQuizHUD();
+
+      document.getElementById("quiz-summary-card").classList.add("hidden");
+      document.getElementById("quiz-active-card").classList.remove("hidden");
+      document.getElementById("quiz-timer-box").classList.remove("border-rose-500", "text-rose-400", "timer-urgent");
+      document.getElementById("quiz-timer-box").classList.add("border-slate-700", "text-amber-400");
+
+      renderNextQuizQuestion();
+
+      quizTimerInterval = setInterval(() => {
+        timeLeftSec--;
+        updateQuizHUD();
+        if (timeLeftSec <= 20 && timeLeftSec > 0) {
+          const box = document.getElementById("quiz-timer-box");
+          box.classList.remove("border-slate-700", "text-amber-400");
+          box.classList.add("border-rose-500", "text-rose-400", "timer-urgent");
+        }
+        if (timeLeftSec <= 0) {
+          finishQuizSession();
+        }
+      }, 1000);
+    }
+
+    function stopQuizTimer() {
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+    }
+
+    function updateQuizHUD() {
+      const m = String(Math.floor(Math.max(0, timeLeftSec) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, timeLeftSec) % 60).padStart(2, "0");
+      document.getElementById("quiz-timer-text").textContent = `${m}:${s}`;
+      document.getElementById("session-correct").textContent = sessionStats.correct;
+      document.getElementById("session-wrong").textContent = sessionStats.wrong;
+      document.getElementById("session-points").textContent = sessionStats.points;
+    }
+
+    function finishQuizSession() {
+      stopQuizTimer();
+      document.getElementById("quiz-active-card").classList.add("hidden");
+      document.getElementById("quiz-summary-card").classList.remove("hidden");
+
+      const total = sessionStats.correct + sessionStats.wrong;
+      const acc = total > 0 ? Math.round((sessionStats.correct / total) * 100) : 0;
+
+      document.getElementById("sum-correct").textContent = sessionStats.correct;
+      document.getElementById("sum-wrong").textContent = sessionStats.wrong;
+      document.getElementById("sum-accuracy").textContent = `%${acc}`;
+      document.getElementById("sum-points").textContent = `+${sessionStats.points}`;
+      refreshAllUI();
+    }
+
+    function generateQuestion() {
+      const unitFilter = document.getElementById("quiz-unit-select").value;
+      const typeFilter = document.getElementById("quiz-type-select").value;
+
+      const allTypes = ["ARTICLE", "DE_TO_TR", "TR_TO_DE", "PLURAL", "VERB", "CLOZE"];
+      const chosenType = typeFilter === "MIXED" ? allTypes[Math.floor(Math.random() * allTypes.length)] : typeFilter;
+
+      const vocabPool = unitFilter === "ALL" ? VOCAB_DB : VOCAB_DB.filter(v => v.unit === unitFilter);
+      const pool = vocabPool.length >= 4 ? vocabPool : VOCAB_DB;
+
+      // 1. ŞIKLI ARTİKEL SORUSU
+      if (chosenType === "ARTICLE") {
+        const item = pool[Math.floor(Math.random() * pool.length)];
+        return {
+          category: "art",
+          badge: "1. Şıklı Artikel Sorusu",
+          unit: item.unit,
+          prompt: "Bu ismin doğru artikeli hangisidir?",
+          main: `___ ${item.word}`,
+          hint: `Türkçesi: ${item.tr}`,
+          correct: item.article,
+          options: ["der", "die", "das"],
+          explain: `Doğrusu: "${item.article} ${item.word}" (Çoğul: ${item.plural})`,
+          points: 10
+        };
+      }
+
+      // 2. KELİME ANLAMI (DE -> TR)
+      if (chosenType === "DE_TO_TR") {
+        const item = pool[Math.floor(Math.random() * pool.length)];
+        const opts = new Set([item.tr]);
+        while (opts.size < 4) {
+          opts.add(VOCAB_DB[Math.floor(Math.random() * VOCAB_DB.length)].tr);
+        }
+        return {
+          category: "voc",
+          badge: "2. Kelime Anlamı (DE → TR)",
+          unit: item.unit,
+          prompt: "Bu Almanca kelimenin Türkçe karşılığı nedir?",
+          main: `${item.article} ${item.word}`,
+          hint: `Örnek: "${item.ex}"`,
+          correct: item.tr,
+          options: Array.from(opts).sort(() => Math.random() - 0.5),
+          explain: `${item.article} ${item.word} = ${item.tr}`,
+          points: 10
+        };
+      }
+
+      // 3. TERS ÇEVİRİ (TR -> DE + ARTİKEL)
+      if (chosenType === "TR_TO_DE") {
+        const item = pool[Math.floor(Math.random() * pool.length)];
+        const correctStr = `${item.article} ${item.word}`;
+        const opts = new Set([correctStr]);
+        while (opts.size < 4) {
+          const r = VOCAB_DB[Math.floor(Math.random() * VOCAB_DB.length)];
+          opts.add(`${r.article} ${r.word}`);
+        }
+        return {
+          category: "voc",
+          badge: "3. Ters Çeviri (TR → DE)",
+          unit: item.unit,
+          prompt: "Verilen Türkçe kelimenin artikeliyle birlikte Almancası hangisidir?",
+          main: item.tr,
+          hint: `Ünite: ${item.unit}`,
+          correct: correctStr,
+          options: Array.from(opts).sort(() => Math.random() - 0.5),
+          explain: `"${item.tr}" kelimesinin Almancası "${correctStr}" şeklindedir.`,
+          points: 15
+        };
+      }
+
+      // 4. ÇOĞUL HALİ BULMA (PLURAL)
+      if (chosenType === "PLURAL") {
+        const pluralPool = pool.filter(v => !v.plural.includes("Sg."));
+        const item = pluralPool[Math.floor(Math.random() * pluralPool.length)];
+        const opts = new Set([item.plural]);
+        const fakeSuffixes = ["e", "en", "er", "s", ""];
+        while (opts.size < 4) {
+          const suf = fakeSuffixes[Math.floor(Math.random() * fakeSuffixes.length)];
+          const candidate = `die ${item.word}${suf}`;
+          if (candidate !== item.plural) opts.add(candidate);
+          else opts.add(`die ${item.word}nen`);
+        }
+        return {
+          category: "art",
+          badge: "4. Çoğul Hali (Pluralformen)",
+          unit: item.unit,
+          prompt: "Tekili verilen kelimenin doğru çoğul (Plural) hali hangisidir?",
+          main: `${item.article} ${item.word}`,
+          hint: `Anlamı: ${item.tr}`,
+          correct: item.plural,
+          options: Array.from(opts).sort(() => Math.random() - 0.5),
+          explain: `Tekil: ${item.article} ${item.word} → Çoğul: ${item.plural}`,
+          points: 15
+        };
+      }
+
+      // 5. FİİL ÇEKİMİ (PRÄSENS)
+      if (chosenType === "VERB") {
+        const vObj = VERBS_DB[Math.floor(Math.random() * VERBS_DB.length)];
+        const pronouns = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
+        const p = pronouns[Math.floor(Math.random() * pronouns.length)];
+        const correctForm = vObj.forms[p];
+        const opts = new Set([correctForm, ...Object.values(vObj.forms)]);
+        while (opts.size < 4) {
+          opts.add(vObj.inf);
+        }
+        const finalOpts = Array.from(opts).slice(0, 4);
+        if (!finalOpts.includes(correctForm)) finalOpts[0] = correctForm;
+
+        return {
+          category: "vrb",
+          badge: "5. Fiil Çekimi (Präsens)",
+          unit: vObj.type,
+          prompt: "Verilen zamire göre fiilin doğru çekimi hangisidir?",
+          main: `${p} + (${vObj.inf})`,
+          hint: `Fiil anlamı: ${vObj.tr}`,
+          correct: correctForm,
+          options: finalOpts.sort(() => Math.random() - 0.5),
+          explain: `"${vObj.inf}" fiili "${p}" zamiri ile "${correctForm}" şeklinde çekimlenir.`,
+          points: 15
+        };
+      }
+
+      // 6. CÜMLE TAMAMLAMA (BOŞLUK DOLDURMA)
+      const cPool = unitFilter === "ALL" ? CLOZE_DB : CLOZE_DB.filter(c => c.unit === unitFilter);
+      const activeClozePool = cPool.length > 0 ? cPool : CLOZE_DB;
+      const cItem = activeClozePool[Math.floor(Math.random() * activeClozePool.length)];
+      return {
+        category: "vrb",
+        badge: "6. Cümle Tamamlama (Boşluk Doldurma)",
+        unit: cItem.unit,
+        prompt: "Cümledeki boşluğa gelmesi gereken doğru ifadeyi seçin:",
+        main: cItem.sentence,
+        hint: "Kitap diyalog ve okuma parçalarından",
+        correct: cItem.blank,
+        options: [...cItem.options].sort(() => Math.random() - 0.5),
+        explain: cItem.explain,
+        points: 15
+      };
+    }
+
+    function renderNextQuizQuestion() {
+      currentQ = generateQuestion();
+      questionLocked = false;
+
+      document.getElementById("q-type-badge").textContent = currentQ.badge;
+      document.getElementById("q-unit-badge").textContent = currentQ.unit;
+      document.getElementById("q-prompt-label").textContent = currentQ.prompt;
+      document.getElementById("q-main-text").textContent = currentQ.main;
+      document.getElementById("q-sub-hint").textContent = currentQ.hint;
+      document.getElementById("q-feedback-box").classList.add("hidden");
+
+      const container = document.getElementById("q-options-container");
+      container.className = currentQ.options.length === 3
+        ? "grid grid-cols-3 gap-3 sm:gap-4 mt-6 max-w-lg mx-auto"
+        : "grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6";
+
+      container.innerHTML = currentQ.options.map((opt, idx) => {
+        let btnStyle = "border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-900 text-slate-900";
+        if (currentQ.options.length === 3) {
+          if (opt === "der") btnStyle = "bg-blue-600 hover:bg-blue-700 border-blue-600 text-white justify-center text-xl";
+          if (opt === "die") btnStyle = "bg-rose-600 hover:bg-rose-700 border-rose-600 text-white justify-center text-xl";
+          if (opt === "das") btnStyle = "bg-emerald-600 hover:bg-emerald-700 border-emerald-600 text-white justify-center text-xl";
+        }
+        return `
+          <button onclick="submitQuizAnswer('${opt.replace(/'/g, "\\'")}', this)"
+            class="quiz-choice-btn p-4 rounded-2xl border-2 font-extrabold text-sm sm:text-base transition cursor-pointer flex items-center gap-3 ${btnStyle}">
+            ${currentQ.options.length === 4 ? `<span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 text-xs font-black flex items-center justify-center shrink-0">${['A','B','C','D'][idx]}</span>` : ''}
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function submitQuizAnswer(selected, btnEl) {
+      if (questionLocked || !currentQ) return;
+      questionLocked = true;
+
+      const user = getActiveUser();
+      const isCorrect = selected === currentQ.correct;
+
+      document.querySelectorAll(".quiz-choice-btn").forEach(b => {
+        b.disabled = true;
+        const txt = b.innerText.replace(/^[ABCD]\s*/, "").trim();
+        if (txt === currentQ.correct) {
+          b.classList.add("ring-4", "ring-emerald-500", "ring-offset-2");
+        } else if (b === btnEl && !isCorrect) {
+          b.classList.add("ring-4", "ring-rose-500", "opacity-75");
+        } else {
+          b.classList.add("opacity-40");
+        }
+      });
+
+      const fbBox = document.getElementById("q-feedback-box");
+      const fbTitle = document.getElementById("q-fb-title");
+      const fbDesc = document.getElementById("q-fb-desc");
+      fbBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "text-emerald-900", "bg-rose-50", "border-rose-200", "text-rose-900");
+
+      if (isCorrect) {
+        const earned = currentQ.points;
+        sessionStats.correct++;
+        sessionStats.points += earned;
+
+        if (user) {
+          user.points += earned;
+          user.streak += 1;
+          if (user.streak > (user.dailyProgress.maxStreak || 0)) {
+            user.dailyProgress.maxStreak = user.streak;
+          }
+          user.dailyProgress[currentQ.category] = (user.dailyProgress[currentQ.category] || 0) + 1;
+          evaluateHomeworks(user);
+          saveStorage();
+        }
+
+        fbBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900");
+        fbTitle.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Doğru Cevap! (+${earned} Puan)`;
+        fbDesc.textContent = currentQ.explain;
+      } else {
+        sessionStats.wrong++;
+        if (user) {
+          user.streak = 0;
+          saveStorage();
+        }
+        fbBox.classList.add("bg-rose-50", "border-rose-200", "text-rose-900");
+        fbTitle.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Yanlış! Doğrusu: "${currentQ.correct}"`;
+        fbDesc.textContent = currentQ.explain;
+      }
+
+      updateQuizHUD();
+      refreshAllUI();
+    }
+
+    function evaluateHomeworks(user) {
+      DAILY_HOMEWORKS.forEach(hw => {
+        if (user.claimedHw.includes(hw.id)) return;
+        let val = 0;
+        if (hw.id === "hw_art") val = user.dailyProgress.art;
+        if (hw.id === "hw_voc") val = user.dailyProgress.voc;
+        if (hw.id === "hw_vrb") val = user.dailyProgress.vrb;
+        if (hw.id === "hw_str") val = Math.max(user.streak, user.dailyProgress.maxStreak || 0);
+
+        if (val >= hw.target) {
+          user.claimedHw.push(hw.id);
+          user.points += hw.bonus;
+          showToast(`🎉 Günlük Ödev Tamamlandı: "${hw.title}" (+${hw.bonus} Bonus Puan!)`, "bonus");
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. TAM KİTAP SÖZLÜĞÜ & FİİL ÇEKİM TABLOLARI
+    // =========================================================================
+    function addTeacherWord(e) {
+      e.preventDefault();
+      const user = getActiveUser();
+      if (!user || user.role !== "teacher") { showToast("Kelime eklemek için öğretmen hesabı gerekli.", "error"); return; }
+      const word = document.getElementById("new-word").value.trim();
+      const article = document.getElementById("new-article").value;
+      const pluralInput = document.getElementById("new-plural").value.trim();
+      const tr = document.getElementById("new-translation").value.trim();
+      const unit = document.getElementById("new-unit").value;
+      const ex = document.getElementById("new-example").value.trim() || `${article === "-" ? "" : article + " "}${word}.`;
+      const allWords = [...VOCAB_DB, ...(state.customWords || [])];
+      if (allWords.some(w => w.word.toLocaleLowerCase("de-DE") === word.toLocaleLowerCase("de-DE"))) { showToast("Bu kelime sözlükte zaten var.", "error"); return; }
+      state.customWords.push({ word, article, plural: pluralInput || "—", tr, unit, ex });
+      saveStorage();
+      e.target.reset();
+      renderDictionaryCards();
+      showToast(`“${word}” sözlüğe eklendi.`, "success");
+    }
+
+    function renderDictionaryCards() {
+      const unitVal = document.getElementById("dict-unit-filter").value;
+      const artVal = document.getElementById("dict-art-filter").value;
+      const q = document.getElementById("dict-search-input").value.toLowerCase().trim();
+
+      const activeUser = getActiveUser();
+      const teacherPanel = document.getElementById("teacher-word-panel");
+      if (teacherPanel) teacherPanel.classList.toggle("hidden", !activeUser || activeUser.role !== "teacher");
+      const allWords = [...VOCAB_DB, ...(state.customWords || [])];
+      const filtered = allWords.filter(item => {
+        const uOk = unitVal === "ALL" || item.unit === unitVal;
+        const aOk = artVal === "ALL" || item.article === artVal;
+        const qOk = !q || item.word.toLowerCase().includes(q) || item.tr.toLowerCase().includes(q) || item.plural.toLowerCase().includes(q);
+        return uOk && aOk && qOk;
+      });
+
+      document.getElementById("dict-count-label").textContent = filtered.length;
+      const grid = document.getElementById("dict-cards-grid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 font-bold">Aramanıza uygun kelime bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const pill = item.article === "der"
+          ? "bg-blue-100 text-blue-700 border-blue-200"
+          : item.article === "die"
+            ? "bg-rose-100 text-rose-700 border-rose-200"
+            : "bg-emerald-100 text-emerald-700 border-emerald-200";
+
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm card-lift flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg border ${pill}">${item.article}</span>
+                <span class="text-[10px] font-bold text-slate-400">${item.unit}</span>
+              </div>
+              <div class="text-base font-black text-slate-900">${item.article} ${item.word}</div>
+              <div class="text-xs text-slate-400 mb-2">Çoğul: ${item.plural}</div>
+              <div class="text-sm font-bold text-slate-800 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">${item.tr}</div>
+            </div>
+            <p class="text-[11px] text-slate-500 italic mt-2.5 pt-2 border-t border-slate-100">"${item.ex}"</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function initVerbSection() {
+      const sidebar = document.getElementById("verb-sidebar-list");
+      sidebar.innerHTML = VERBS_DB.map((v, i) => `
+        <button onclick="selectVerbCard(${i})" id="v-btn-${i}"
+          class="v-side-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-bold transition cursor-pointer ${i === 0 ? 'bg-slate-900 text-amber-400' : 'hover:bg-slate-100 text-slate-700'}">
+          <span>${v.inf}</span>
+          <span class="text-xs font-normal opacity-75">${v.tr}</span>
+        </button>
+      `).join("");
+      selectVerbCard(0);
+    }
+
+    function selectVerbCard(idx) {
+      const v = VERBS_DB[idx];
+      document.querySelectorAll(".v-side-btn").forEach((el, i) => {
+        el.className = i === idx
+          ? "v-side-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-bold transition cursor-pointer bg-slate-900 text-amber-400"
+          : "v-side-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-bold transition cursor-pointer hover:bg-slate-100 text-slate-700";
+      });
+
+      document.getElementById("v-detail-type").textContent = v.type;
+      document.getElementById("v-detail-title").innerHTML = `${v.inf} <span class="text-lg font-semibold text-slate-500">(${v.tr})</span>`;
+      document.getElementById("v-detail-example").textContent = `"${v.ex}"`;
+
+      const rows = [
+        { p: "ich (ben)", f: v.forms.ich },
+        { p: "du (sen)", f: v.forms.du },
+        { p: "er / sie / es (o)", f: v.forms["er/sie/es"] },
+        { p: "wir (biz)", f: v.forms.wir },
+        { p: "ihr (siz)", f: v.forms.ihr },
+        { p: "sie / Sie (onlar / Siz)", f: v.forms["sie/Sie"] }
+      ];
+
+      document.getElementById("v-detail-grid").innerHTML = rows.map(r => `
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-sm font-semibold text-slate-500">${r.p}</span>
+          <span class="text-lg font-black text-slate-900">${r.f}</span>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 9. NAVİGASYON & BİLDİRİM YARDIMCILARI
+    // =========================================================================
+    function switchMainTab(tab) {
+      const views = ["dashboard", "quiz", "leaderboard", "dictionary", "verbs"];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.add("hidden");
+        const btn = document.getElementById(`tab-btn-${v}`);
+        btn.classList.remove("nav-active");
+        btn.classList.add("text-slate-600", "hover:bg-slate-100");
+      });
+
+      document.getElementById(`view-${tab}`).classList.remove("hidden");
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      activeBtn.classList.add("nav-active");
+      activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
+
+      if (tab === "quiz") {
+        if (!quizTimerInterval && document.getElementById("quiz-summary-card").classList.contains("hidden")) {
+          startNewQuizSession();
+        }
+      } else {
+        stopQuizTimer();
+      }
+
+      if (tab === "dashboard" || tab === "leaderboard") refreshAllUI();
+      if (tab === "dictionary") renderDictionaryCards();
+    }
+
+    function showToast(msg, type = "success") {
+      const area = document.getElementById("toast-area");
+      const el = document.createElement("div");
+      const styles = {
+        success: "bg-slate-900 text-white border-emerald-500",
+        bonus: "bg-amber-400 text-slate-950 border-amber-600",
+        error: "bg-rose-600 text-white border-rose-800"
+      };
+      el.className = `px-4 py-3 rounded-2xl shadow-xl border-l-4 text-xs sm:text-sm font-bold animate-in ${styles[type] || styles.success}`;
+      el.textContent = msg;
+      area.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.3s";
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 10. UYGULAMA BAŞLATMA (INIT)
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initStorage();
+      toggleRegisterRole();
+      renderDictionaryCards();
+      initVerbSection();
+      renderSavedAccountChips();
+
+      const active = getActiveUser();
+      if (active) {
+        enterApp();
+      } else {
+        document.getElementById("auth-screen").classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
